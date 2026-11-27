@@ -1,0 +1,556 @@
+{
+ "version": 1,
+ "pi_apps": [
+  {
+   "repo": "pi-start",
+   "name": "Start menu",
+   "desc": "Windows 11 Start menu with search, pinned apps and recommended files. Replaces the raspberry menu and opens with the Super key.",
+   "category": "Desktop",
+   "screenshots": [
+    "start",
+    "search",
+    "allapps",
+    "power"
+   ]
+  },
+  {
+   "repo": "pi-explorer",
+   "name": "File Explorer",
+   "desc": "Windows 11 File Explorer with tabs, Home, This PC, Network sharing and search. Replaces the old file manager.",
+   "category": "Desktop",
+   "screenshots": [
+    "home",
+    "thispc",
+    "network",
+    "search"
+   ]
+  },
+  {
+   "repo": "pi-taskmgr",
+   "name": "Task Manager",
+   "desc": "Processes, performance graphs, startup apps and services. Opens with Ctrl+Shift+Esc.",
+   "category": "System",
+   "screenshots": [
+    "processes",
+    "cpu",
+    "network"
+   ]
+  },
+  {
+   "repo": "pi-settings",
+   "name": "Settings",
+   "desc": "Display, sound, Bluetooth, Wi-Fi, background, dark mode, apps, time zone and updates in one place.",
+   "category": "System",
+   "screenshots": [
+    "system",
+    "display",
+    "wifi",
+    "bluetooth"
+   ]
+  },
+  {
+   "repo": "pi-sysmon",
+   "name": "Temperature and voltage",
+   "desc": "CPU temperature and input voltage next to the clock, with a details panel for power, throttling and fan speed.",
+   "category": "System",
+   "screenshots": [
+    "details",
+    "rails"
+   ]
+  },
+  {
+   "repo": "pi-notepad",
+   "name": "Notepad",
+   "desc": "Tabs, find and replace, and it remembers what you had open.",
+   "category": "Productivity",
+   "screenshots": [
+    "notepad",
+    "settings"
+   ]
+  },
+  {
+   "repo": "pi-calculator",
+   "name": "Calculator",
+   "desc": "Standard, scientific, programmer, date math and unit converters.",
+   "category": "Productivity",
+   "screenshots": [
+    "standard",
+    "scientific",
+    "programmer",
+    "converter"
+   ]
+  },
+  {
+   "repo": "pi-photos",
+   "name": "Photos",
+   "desc": "Gallery and viewer with zoom, rotate, slideshow and file info.",
+   "category": "Photo and video",
+   "screenshots": [
+    "gallery",
+    "viewer",
+    "info"
+   ]
+  },
+  {
+   "repo": "pi-mediaplayer",
+   "name": "Media Player",
+   "desc": "Music and video library, play queue, shuffle and repeat.",
+   "category": "Photo and video",
+   "screenshots": [
+    "music",
+    "nowplaying",
+    "videos"
+   ]
+  },
+  {
+   "repo": "pi-snip",
+   "name": "Snipping Tool",
+   "desc": "Super+Shift+S to snip, then mark it up with pen and highlighter.",
+   "category": "Productivity",
+   "screenshots": [
+    "editor",
+    "start"
+   ]
+  },
+  {
+   "repo": "pi-terminal",
+   "name": "Terminal",
+   "desc": "Tabbed terminal with profiles and color schemes.",
+   "category": "Developer tools",
+   "screenshots": [
+    "terminal",
+    "settings"
+   ]
+  },
+  {
+   "repo": "pi-clipboard",
+   "name": "Clipboard history",
+   "desc": "Super+V shows the last 25 things you copied. Pin the ones you use a lot.",
+   "category": "Productivity",
+   "screenshots": [
+    "clipboard",
+    "menu"
+   ]
+  },
+  {
+   "repo": "pi-clock",
+   "name": "Clock",
+   "desc": "Alarms, timers, stopwatch, world clock and focus sessions.",
+   "category": "Productivity",
+   "screenshots": [
+    "timer",
+    "alarm",
+    "focus",
+    "worldclock"
+   ]
+  },
+  {
+   "repo": "pi-weather",
+   "name": "Weather",
+   "desc": "Current conditions, hourly and 10-day forecasts for any city.",
+   "category": "Productivity",
+   "screenshots": [
+    "forecast",
+    "details"
+   ]
+  }
+ ],
+ "apps": [
+  {
+   "key": "chromium",
+   "name": "Chromium",
+   "packages": [
+    "chromium",
+    "chromium-browser"
+   ],
+   "category": "Internet",
+   "icons": [
+    "chromium",
+    "chromium-browser"
+   ],
+   "desc": "Fast web browser, the open-source base of Google Chrome."
+  },
+  {
+   "key": "firefox",
+   "name": "Firefox",
+   "packages": [
+    "firefox",
+    "firefox-esr"
+   ],
+   "category": "Internet",
+   "icons": [
+    "firefox",
+    "firefox-esr"
+   ],
+   "desc": "Private, customizable web browser from Mozilla."
+  },
+  {
+   "key": "thunderbird",
+   "name": "Thunderbird",
+   "packages": [
+    "thunderbird"
+   ],
+   "category": "Internet",
+   "icons": [
+    "thunderbird"
+   ],
+   "desc": "Email, calendar and contacts."
+  },
+  {
+   "key": "remmina",
+   "name": "Remmina",
+   "packages": [
+    "remmina"
+   ],
+   "category": "Internet",
+   "icons": [
+    "org.remmina.Remmina",
+    "remmina"
+   ],
+   "desc": "Remote desktop client for RDP, VNC and SSH."
+  },
+  {
+   "key": "transmission",
+   "name": "Transmission",
+   "packages": [
+    "transmission-gtk"
+   ],
+   "category": "Internet",
+   "icons": [
+    "transmission"
+   ],
+   "desc": "Simple, lightweight torrent client."
+  },
+  {
+   "key": "vlc",
+   "name": "VLC media player",
+   "packages": [
+    "vlc"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "vlc"
+   ],
+   "desc": "Plays almost any video or audio file, DVD or stream."
+  },
+  {
+   "key": "gimp",
+   "name": "GIMP",
+   "packages": [
+    "gimp"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "gimp"
+   ],
+   "desc": "Powerful photo editor and image painter."
+  },
+  {
+   "key": "krita",
+   "name": "Krita",
+   "packages": [
+    "krita"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "krita"
+   ],
+   "desc": "Digital painting and drawing."
+  },
+  {
+   "key": "inkscape",
+   "name": "Inkscape",
+   "packages": [
+    "inkscape"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "inkscape",
+    "org.inkscape.Inkscape"
+   ],
+   "desc": "Vector graphics for logos, diagrams and laser-cut designs."
+  },
+  {
+   "key": "shotwell",
+   "name": "Shotwell",
+   "packages": [
+    "shotwell"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "shotwell",
+    "org.gnome.Shotwell"
+   ],
+   "desc": "Organize and edit your photo collection."
+  },
+  {
+   "key": "audacity",
+   "name": "Audacity",
+   "packages": [
+    "audacity"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "audacity"
+   ],
+   "desc": "Record and edit audio."
+  },
+  {
+   "key": "kdenlive",
+   "name": "Kdenlive",
+   "packages": [
+    "kdenlive"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "kdenlive",
+    "org.kde.kdenlive"
+   ],
+   "desc": "Video editor with timeline, effects and titles."
+  },
+  {
+   "key": "obs",
+   "name": "OBS Studio",
+   "packages": [
+    "obs-studio"
+   ],
+   "category": "Photo and video",
+   "icons": [
+    "com.obsproject.Studio",
+    "obs"
+   ],
+   "desc": "Record your screen and stream live."
+  },
+  {
+   "key": "libreoffice",
+   "name": "LibreOffice",
+   "packages": [
+    "libreoffice"
+   ],
+   "category": "Productivity",
+   "icons": [
+    "libreoffice-startcenter",
+    "libreoffice-main"
+   ],
+   "desc": "Full office suite: Writer, Calc, Impress and more."
+  },
+  {
+   "key": "thonny",
+   "name": "Thonny",
+   "packages": [
+    "thonny"
+   ],
+   "category": "Developer tools",
+   "icons": [
+    "thonny",
+    "org.thonny.Thonny"
+   ],
+   "desc": "Python editor made for beginners and the Raspberry Pi."
+  },
+  {
+   "key": "geany",
+   "name": "Geany",
+   "packages": [
+    "geany"
+   ],
+   "category": "Developer tools",
+   "icons": [
+    "geany"
+   ],
+   "desc": "Light, fast code editor."
+  },
+  {
+   "key": "code",
+   "name": "Visual Studio Code",
+   "packages": [
+    "code"
+   ],
+   "category": "Developer tools",
+   "icons": [
+    "vscode",
+    "code",
+    "com.visualstudio.code"
+   ],
+   "desc": "Microsoft's code editor, built for the Raspberry Pi."
+  },
+  {
+   "key": "arduino",
+   "name": "Arduino IDE",
+   "packages": [
+    "arduino"
+   ],
+   "category": "Developer tools",
+   "icons": [
+    "arduino",
+    "arduino-ide"
+   ],
+   "desc": "Write and upload sketches to Arduino and ESP boards."
+  },
+  {
+   "key": "mu",
+   "name": "Mu",
+   "packages": [
+    "mu-editor"
+   ],
+   "category": "Developer tools",
+   "icons": [
+    "mu",
+    "mu-editor"
+   ],
+   "desc": "Simple Python editor for MicroPython, CircuitPython and games."
+  },
+  {
+   "key": "openscad",
+   "name": "OpenSCAD",
+   "packages": [
+    "openscad"
+   ],
+   "category": "Maker",
+   "icons": [
+    "openscad"
+   ],
+   "desc": "Design 3D-printable parts by writing code."
+  },
+  {
+   "key": "freecad",
+   "name": "FreeCAD",
+   "packages": [
+    "freecad"
+   ],
+   "category": "Maker",
+   "icons": [
+    "freecad",
+    "org.freecad.FreeCAD"
+   ],
+   "desc": "Parametric 3D CAD for real-world parts."
+  },
+  {
+   "key": "prusaslicer",
+   "name": "PrusaSlicer",
+   "packages": [
+    "prusa-slicer"
+   ],
+   "category": "Maker",
+   "icons": [
+    "PrusaSlicer",
+    "prusa-slicer"
+   ],
+   "desc": "Slice 3D models for your printer."
+  },
+  {
+   "key": "kicad",
+   "name": "KiCad",
+   "packages": [
+    "kicad"
+   ],
+   "category": "Maker",
+   "icons": [
+    "kicad",
+    "org.kicad.kicad"
+   ],
+   "desc": "Draw schematics and design circuit boards."
+  },
+  {
+   "key": "blender",
+   "name": "Blender",
+   "packages": [
+    "blender"
+   ],
+   "category": "Maker",
+   "icons": [
+    "blender"
+   ],
+   "desc": "3D modeling, animation and rendering."
+  },
+  {
+   "key": "retroarch",
+   "name": "RetroArch",
+   "packages": [
+    "retroarch"
+   ],
+   "category": "Games",
+   "icons": [
+    "retroarch",
+    "com.libretro.RetroArch"
+   ],
+   "desc": "Play classic console games with one front end."
+  },
+  {
+   "key": "luanti",
+   "name": "Luanti (Minetest)",
+   "packages": [
+    "luanti",
+    "minetest"
+   ],
+   "category": "Games",
+   "icons": [
+    "luanti",
+    "minetest",
+    "net.minetest.minetest"
+   ],
+   "desc": "Block-building sandbox game, like Minecraft."
+  },
+  {
+   "key": "supertuxkart",
+   "name": "SuperTuxKart",
+   "packages": [
+    "supertuxkart"
+   ],
+   "category": "Games",
+   "icons": [
+    "supertuxkart"
+   ],
+   "desc": "Kart racing with power-ups and online play."
+  },
+  {
+   "key": "chess",
+   "name": "GNOME Chess",
+   "packages": [
+    "gnome-chess"
+   ],
+   "category": "Games",
+   "icons": [
+    "org.gnome.Chess",
+    "gnome-chess"
+   ],
+   "desc": "Play chess against the computer or a friend."
+  },
+  {
+   "key": "htop",
+   "name": "htop",
+   "packages": [
+    "htop"
+   ],
+   "category": "System",
+   "icons": [
+    "htop"
+   ],
+   "desc": "Live process viewer for the terminal."
+  },
+  {
+   "key": "gparted",
+   "name": "GParted",
+   "packages": [
+    "gparted"
+   ],
+   "category": "System",
+   "icons": [
+    "gparted"
+   ],
+   "desc": "Resize, format and manage disk partitions."
+  },
+  {
+   "key": "wireshark",
+   "name": "Wireshark",
+   "packages": [
+    "wireshark"
+   ],
+   "category": "System",
+   "icons": [
+    "org.wireshark.Wireshark",
+    "wireshark"
+   ],
+   "desc": "See and analyze network traffic."
+  }
+ ]
+}

@@ -12,6 +12,7 @@ A Windows 11 Microsoft Store style App Store app for the Raspberry Pi (built for
 - **Get**, **Open**, **Update** and **Uninstall** buttons, a progress bar while it installs, and the full install log if something goes wrong
 - **Library** with everything you installed from the store, **Check for updates** and **Update all**
 - Installs run one after another in the background, with a notification when each one is ready
+- **New apps show up on their own**: the list comes from `catalog.json` in this repo, which the store downloads every time it opens
 
 ![detail](screenshots/detail.png)
 ![piapps](screenshots/piapps.png)
@@ -28,6 +29,10 @@ git clone https://github.com/wvfouram/pi-store.git && bash pi-store/install.sh
 Then open **App Store** from the menu, or run `pi-store`.
 
 Package installs go through a small helper, `/usr/local/libexec/pi-store-helper`, that can only install or remove packages. The installer lets members of the `sudo` group run it without a password. The Windows-style Pi apps run their own install.sh; if your account needs a password for sudo, the App Store asks for it once and forgets it when you close the store.
+
+## Adding an app to the store
+
+Add an entry to `catalog.json`: under `pi_apps` for a GitHub repo of `wvfouram` (it must have `install.sh`, `uninstall.sh`, `<repo>.svg` and a `screenshots` folder), or under `apps` for a Raspberry Pi OS package. Every copy of the App Store picks it up the next time it opens.
 
 To update later:
 

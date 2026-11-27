@@ -1135,9 +1135,58 @@ class Item:
         return "wvfouram (GitHub)" if self.kind == "pi" else "Raspberry Pi OS / Debian"
 
 
-def build_catalog():
-    items = [Item("pi", r, n, d, c, icons=[r], shots=s) for r, n, d, c, s in PI_APPS]
-    items += [Item("apt", k, n, d, c, pkgs=p, icons=i) for k, n, p, c, i, d in APT_APPS]
+CATALOG_URL = f"https://raw.githubusercontent.com/{GH}/pi-store/main/catalog.json"
+CATALOG_CACHE = os.path.join(CACHE, "catalog.json")
+
+
+def load_catalog():
+    """The app list lives in catalog.json on GitHub, so new apps show up without updating the store.
+    Uses the last downloaded copy, or the list built into the store if it has never been online."""
+    try:
+        with open(CATALOG_CACHE) as f:
+            cat = json.load(f)
+        if cat.get("pi_apps"):
+            return cat
+    except (OSError, ValueError):
+        pass
+    return {"pi_apps": [{"repo": r, "name": n, "desc": d, "category": c, "screenshots": s} for r, n, d, c, s in PI_APPS],
+            "apps": [{"key": k, "name": n, "packages": p, "category": c, "icons": i, "desc": d} for k, n, p, c, i, d in APT_APPS]}
+
+
+def fetch_catalog():
+    """Download the newest catalog.json. Returns it, or None when offline or unchanged."""
+    try:
+        req = urllib.request.Request(CATALOG_URL + f"?t={int(time.time() // 300)}", headers={"Cache-Control": "no-cache"})
+        data = urllib.request.urlopen(req, timeout=15).read()
+        cat = json.loads(data.decode("utf-8"))
+        if not isinstance(cat.get("pi_apps"), list):
+            return None
+        old = None
+        try:
+            with open(CATALOG_CACHE, "rb") as f:
+                old = f.read()
+        except OSError:
+            pass
+        os.makedirs(CACHE, exist_ok=True)
+        with open(CATALOG_CACHE, "wb") as f:
+            f.write(data)
+        return cat if data != old else None
+    except Exception:
+        return None
+
+
+def build_catalog(cat=None):
+    cat = cat or load_catalog()
+    items = []
+    for a in cat.get("pi_apps", []):
+        if re.fullmatch(r"[A-Za-z0-9._-]+", a.get("repo", "")):
+            items.append(Item("pi", a["repo"], a.get("name", a["repo"]), a.get("desc", ""), a.get("category", "Desktop"),
+                              icons=[a["repo"]], shots=[s for s in a.get("screenshots", []) if re.fullmatch(r"[A-Za-z0-9._-]+", s)]))
+    for a in cat.get("apps", []):
+        pk = [p for p in a.get("packages", []) if re.fullmatch(r"[a-z0-9][a-z0-9.+-]+", p)]
+        if a.get("key") and pk:
+            items.append(Item("apt", a["key"], a.get("name", a["key"]), a.get("desc", ""), a.get("category", "System"),
+                              pkgs=pk, icons=a.get("icons", [])))
     return items
 
 
@@ -1430,6 +1479,27 @@ class StoreWindow(Gtk.ApplicationWindow):
         root.show_all()
         self.show("home", remember=False)
         self.reload_status()
+        threading.Thread(target=self._update_catalog, daemon=True).start()
+
+    def _update_catalog(self):
+        cat = fetch_catalog()
+        if cat is None:
+            return
+
+        def apply():
+            known = {it.key: it for it in self.items}
+            self.items = build_catalog(cat)
+            # keep the state of apps that are installing right now
+            for it in self.items:
+                if it.key in self.jobs:
+                    self.jobs[it.key].it = it
+                old = known.get(it.key)
+                if old and old.pkg is not None:
+                    it.pkg, it.available, it.installed, it.version, it.update = old.pkg, old.available, old.installed, old.version, old.update
+            self.by_key = {it.key: it for it in self.items}
+            self.reload_status()
+            return False
+        GLib.idle_add(apply)
 
     def _railbtn(self, key, name, icon):
         b = Gtk.Button()
@@ -1592,8 +1662,8 @@ class StoreWindow(Gtk.ApplicationWindow):
         hero.pack_start(hv, True, True, 0)
         v.pack_start(hero, False, False, 0)
         for title, items in (("Windows-style apps for your Pi", pis[:8]),
-                             ("Essentials", [self.by_key[k] for k in ("chromium", "firefox", "vlc", "libreoffice", "gimp", "thonny")]),
-                             ("For makers", [i for i in self.items if i.cat == "Maker"] + [self.by_key["arduino"]]),
+                             ("Essentials", [self.by_key[k] for k in ("chromium", "firefox", "vlc", "libreoffice", "gimp", "thonny") if k in self.by_key]),
+                             ("For makers", [i for i in self.items if i.cat == "Maker"] + [self.by_key[k] for k in ("arduino",) if k in self.by_key]),
                              ("Games", [i for i in self.items if i.cat == "Games"])):
             row = Gtk.Box()
             row.pack_start(label(title, "sec-title"), False, False, 0)
@@ -1634,7 +1704,8 @@ class StoreWindow(Gtk.ApplicationWindow):
         v = self._vbox()
         v.pack_start(label("Apps", "page-title"), False, False, 0)
         chips = Gtk.Box(spacing=8)
-        cats = ["All"] + [c for c in CATEGORIES if c != "Desktop"]
+        extra = sorted({i.cat for i in self.items if i.kind == "apt" and i.cat not in CATEGORIES and i.cat != "Package"})
+        cats = ["All"] + [c for c in CATEGORIES if c != "Desktop"] + extra
         sel = arg or "All"
         for c in cats:
             b = Gtk.Button(label=c)
