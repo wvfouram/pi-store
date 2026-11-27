@@ -153,6 +153,16 @@
     "forecast",
     "details"
    ]
+  },
+  {
+   "repo": "pi-chess",
+   "name": "Chess Gauntlet",
+   "desc": "Play chess against 24 computer opponents with their own styles, 6 difficulty levels, or watch two computers play.",
+   "category": "Games",
+   "screenshots": [
+    "home",
+    "opponents"
+   ]
   }
  ],
  "apps": [
