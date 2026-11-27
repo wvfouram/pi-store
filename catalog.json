@@ -155,6 +155,36 @@
    ]
   },
   {
+   "repo": "pi-word",
+   "name": "Word",
+   "desc": "Write documents with fonts, headings, lists, pictures and tables. Opens and saves .docx files and exports PDF.",
+   "category": "Productivity",
+   "screenshots": [
+    "word",
+    "insert"
+   ]
+  },
+  {
+   "repo": "pi-excel",
+   "name": "Excel",
+   "desc": "Spreadsheets with over 100 formulas, charts, sorting and multiple sheets. Opens and saves .xlsx and .csv files.",
+   "category": "Productivity",
+   "screenshots": [
+    "excel",
+    "chart"
+   ]
+  },
+  {
+   "repo": "pi-powerpoint",
+   "name": "PowerPoint",
+   "desc": "Make slide shows with themes, pictures, shapes, tables and speaker notes. Opens and saves .pptx files.",
+   "category": "Productivity",
+   "screenshots": [
+    "powerpoint",
+    "design"
+   ]
+  },
+  {
    "repo": "pi-chess",
    "name": "Chess Gauntlet",
    "desc": "Play chess against 24 computer opponents with their own styles, 6 difficulty levels, or watch two computers play.",
